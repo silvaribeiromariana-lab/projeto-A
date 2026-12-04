@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gere senhas fortes e aleatórias diretamente no navegador.">
+  <title>Gerador de Senhas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Gerador de senhas</h1>
+
+    <div class="output-group">
+      <input type="text" id="password" readonly aria-label="Senha gerada"
+             placeholder="Sua senha aparecerá aqui">
+      <button type="button" id="copyBtn" class="btn-copy">Copiar</button>
+    </div>
+
+    <section class="control-group" aria-label="Tamanho da senha">
+      <div class="length-header">
+        <label for="length">Tamanho</label>
+        <output id="lengthVal" class="length-value" for="length">16</output>
+      </div>
+      <input type="range" id="length" min="8" max="32" value="16">
+    </section>
+
+    <fieldset class="options">
+      <legend class="sr-only">Tipos de caracteres</legend>
+      <label class="checkbox-label"><input type="checkbox" id="upper" checked> Maiúsculas</label>
+      <label class="checkbox-label"><input type="checkbox" id="lower" checked> Minúsculas</label>
+      <label class="checkbox-label"><input type="checkbox" id="numbers" checked> Números</label>
+      <label class="checkbox-label"><input type="checkbox" id="symbols" checked> Símbolos</label>
+    </fieldset>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <button type="button" id="generateBtn" class="btn-generate">Gerar senha</button>
+  </main>
+</body>
+</html>
